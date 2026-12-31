@@ -1,0 +1,23 @@
+Opening
+I built KNN Explorer to show why changing the number of neighbours can change a prediction. Python calculates distances and counts votes. Streamlit handles the controls, and Matplotlib shows which points voted.
+
+Demo
+Follow the README. At (5, 4) with scaling off, the nearest point is B at (6, 5). The next two are A at (3, 3) and (2, 3). That explains why K = 3 flips the result. At K = 5 two more B points vote.
+
+What happens when I move the slider?
+Streamlit reruns the script. Session state keeps my added training points between reruns. The form submits a new point only when I press Add point.
+
+Why scale?
+A feature measured in thousands can dominate one measured in single digits. Scaling divides each feature's distance by its training range. A constant feature maps to zero to avoid division by zero.
+
+How is the background made?
+Imagine placing the star at 6,561 locations. Each location gets a class using vote(). The colour changes where the predicted class changes.
+
+How fast is it?
+For n points, computing distances takes O(n) and sorting takes O(n log n) per query. The grid repeats this for each location, so the demo limits the dataset to 30 points.
+
+Is 66.67% accuracy?
+No. Two of three neighbours agree. Measuring accuracy requires labelled examples held out from the training set.
+
+Live coding practice
+Change options=[1, 3, 5] to options=[1, 3] and explain why K cannot exceed the number of training points.
